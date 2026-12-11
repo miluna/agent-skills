@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/agent-skills-badge.webp" alt="agent-skills" width="640">
+</p>
+
 # agent-skills
 
 Reusable agent skills for AI agents: practical, minimal, and audited.
