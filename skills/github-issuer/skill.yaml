@@ -1,0 +1,5 @@
+name: github_issuer
+title: GitHub Issuer
+description: Produces a technical GitHub Issue (new or edited) after inspecting the real repository; use it when the user asks, by text or voice and in any language, to create, expand, fix or update an issue.
+category: Work and knowledge
+include_in_prompt: false

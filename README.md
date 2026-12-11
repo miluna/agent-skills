@@ -1,2 +1,48 @@
 # agent-skills
+
 Reusable agent skills for AI agents: practical, minimal, and audited.
+
+## Installation
+
+Install with [`npx skills`](https://github.com/vercel-labs/skills):
+
+```bash
+# List available skills without installing
+npx skills add miluna/agent-skills --list
+
+# Install all skills
+npx skills add miluna/agent-skills
+
+# Install a single skill
+npx skills add miluna/agent-skills --skill github-issuer
+
+# Install globally
+npx skills add miluna/agent-skills -g
+```
+
+### Muse
+
+Muse reads `skill.yaml` from `~/workspace/custom-skills/`. Clone this repo in its workspace and run the link script. It creates or updates one symlink per skill in the given directory (default `~/workspace/custom-skills`) and removes broken ones:
+
+```bash
+git clone https://github.com/miluna/agent-skills.git ~/workspace/agent-skills
+~/workspace/agent-skills/scripts/link_skills.sh                  # default destination
+~/workspace/agent-skills/scripts/link_skills.sh /path/to/skills  # custom destination
+~/workspace/agent-skills/scripts/link_skills.sh --dry-run        # preview only
+```
+
+Re-run it after `git pull` to pick up new or renamed skills.
+
+## Skills
+
+| Skill | Description |
+| :--- | :--- |
+| [`github-issuer`](skills/github-issuer/SKILL.md) | Create or edit high-quality technical GitHub Issues, inspecting the real repository first. |
+
+## Adding a skill
+
+Create `skills/<name>/SKILL.md` with `name` (same as the folder, lowercase with hyphens) and `description` in the frontmatter. Put extra resources (`scripts/`, `references/`) inside the same folder.
+
+## License
+
+MIT
