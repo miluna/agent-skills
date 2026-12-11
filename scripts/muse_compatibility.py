@@ -41,15 +41,34 @@ def humanize(name: str) -> str:
     return name.replace("-", " ").title()
 
 
+def load_yaml_mapping(text: str, path: Path, errors: list[str]) -> dict:
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        errors.append(f"{path}: invalid YAML: {exc}")
+        return {}
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        errors.append(f"{path}: expected a YAML mapping")
+        return {}
+    return data
+
+
 def build(skill_md: Path) -> tuple[dict, list[str]]:
     errors: list[str] = []
     match = FRONTMATTER.match(skill_md.read_text(encoding="utf-8"))
     if not match:
         return {}, [f"{skill_md}: missing frontmatter"]
-    front = yaml.safe_load(match.group(1)) or {}
+    front = load_yaml_mapping(match.group(1), skill_md, errors)
+    if errors:
+        return {}, errors
     name, description = front.get("name"), front.get("description")
-    if not name or not description:
-        errors.append(f"{skill_md}: frontmatter needs name and description")
+    if not isinstance(name, str) or not name.strip():
+        errors.append(f"{skill_md}: frontmatter needs a string name")
+    if not isinstance(description, str) or not description.strip():
+        errors.append(f"{skill_md}: frontmatter needs a string description")
+    if errors:
         return {}, errors
     if not KEBAB.match(name):
         errors.append(f"{skill_md}: name '{name}' is not kebab-case")
@@ -59,17 +78,27 @@ def build(skill_md: Path) -> tuple[dict, list[str]]:
     existing: dict = {}
     out = skill_md.with_name("skill.yaml")
     if out.exists():
-        existing = yaml.safe_load(out.read_text(encoding="utf-8")) or {}
+        existing = load_yaml_mapping(out.read_text(encoding="utf-8"), out, errors)
+        if errors:
+            return {}, errors
     category = existing.get("category", DEFAULT_CATEGORY)
     if category not in CATEGORIES:
         errors.append(f"{out}: invalid category '{category}'")
+    title = existing.get("title")
+    if title is not None and not isinstance(title, str):
+        errors.append(f"{out}: title must be a string")
+    include_in_prompt = existing.get("include_in_prompt", False)
+    if not isinstance(include_in_prompt, bool):
+        errors.append(f"{out}: include_in_prompt must be true or false, not {include_in_prompt!r}")
+    if errors:
+        return {}, errors
 
     data = {
         "name": name.replace("-", "_"),
-        "title": existing.get("title") or first_heading(match.group(2)) or humanize(name),
-        "description": " ".join(str(description).split()),
+        "title": title or first_heading(match.group(2)) or humanize(name),
+        "description": " ".join(description.split()),
         "category": category,
-        "include_in_prompt": bool(existing.get("include_in_prompt", False)),
+        "include_in_prompt": include_in_prompt,
     }
     return data, errors
 

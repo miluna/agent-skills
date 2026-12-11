@@ -45,7 +45,7 @@ Frontmatter rules:
 
 ## skill.yaml (Muse variant)
 
-Muse reads skills from `~/workspace/custom-skills/` and uses `skill.yaml` instead of `SKILL.md`. Keep both files in each skill folder; `SKILL.md` stays the source of truth. `skill.yaml` has five fields:
+Muse discovers skills in `~/workspace/custom-skills/`, reading the metadata from `skill.yaml` and the instructions from `SKILL.md`. Keep both files in each skill folder; `SKILL.md` stays the source of truth. `skill.yaml` has five fields:
 
 ```yaml
 name: github_issuer
@@ -63,7 +63,7 @@ include_in_prompt: false
 | `category` | Pick by hand, only one of: Work and knowledge, Business, Communication, Finance, Shopping, Media, Home, Creation, Writing, Privacy, Personal planning, Learning and customization, Health and fitness, Travel and local plans. |
 | `include_in_prompt` | `true` only for core skills that must always be in context; `false` for the rest, which are found by search. Default `false`. |
 
-Quote `description` in YAML so colons and semicolons do not break parsing.
+The generator quotes `description` when YAML requires it, for example when it contains a colon followed by a space.
 
 Generate and validate the files with the script (works for any skill under `skills/`):
 
