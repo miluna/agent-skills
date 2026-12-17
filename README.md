@@ -37,6 +37,18 @@ git clone https://github.com/miluna/agent-skills.git ~/workspace/agent-skills
 
 Re-run it after `git pull` to pick up new or renamed skills.
 
+### Antigravity (global plugin)
+
+Antigravity discovers skills in `~/.gemini/config/plugins/<plugin>/skills/`. Clone or symlink this repo there:
+
+```bash
+# Clone directly
+git clone https://github.com/miluna/agent-skills.git ~/.gemini/config/plugins/agent-skills
+
+# Or symlink an existing local clone
+ln -s ~/workspace/agent-skills ~/.gemini/config/plugins/agent-skills
+```
+
 ## Skills
 
 | Skill | Description |
