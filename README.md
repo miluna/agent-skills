@@ -54,6 +54,7 @@ ln -s ~/workspace/agent-skills ~/.gemini/config/plugins/agent-skills
 | Skill | Description |
 | :--- | :--- |
 | [`github-issuer`](skills/github-issuer/SKILL.md) | Create or edit high-quality technical GitHub Issues, inspecting the real repository first. |
+| [`incident-triage`](skills/incident-triage/SKILL.md) | Triage a raw alert into a first-response report: deterministic severity, correlated context, suggested runbook and a draft channel update. Human-in-the-loop: it drafts, never sends or resolves. |
 
 ## Adding a skill
 
