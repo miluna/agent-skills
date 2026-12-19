@@ -1,0 +1,5 @@
+name: incident_triage
+title: 'Incident Triage: First-Response SRE'
+description: Produces a first-response incident triage report (deterministic severity, correlated context, suggested runbook and a draft channel update) from a raw alert; use it when the user pastes or forwards an alert, a page or an incident notification and asks what it is, how bad it is, or what to do first.
+category: Work and knowledge
+include_in_prompt: false
