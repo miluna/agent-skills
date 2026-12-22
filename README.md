@@ -24,6 +24,19 @@ npx skills add miluna/agent-skills --skill github-issuer
 npx skills add miluna/agent-skills -g
 ```
 
+### Codex
+
+Install all skills for your user account so Codex can discover them in any project:
+
+```bash
+npx skills add miluna/agent-skills --agent codex --global --skill '*' --copy --yes
+npx skills list --global --agent codex
+```
+
+The installer copies the skills into `~/.agents/skills/`. To install from a local checkout, run the same command from the repository root with `./` in place of `miluna/agent-skills`. Rerun the install command to refresh the copies.
+
+Start a new Codex session and use `/skills` to browse the available skills, or mention `$github-issuer` or `$incident-triage` to invoke one directly.
+
 ### Muse
 
 Muse reads `skill.yaml` from `~/workspace/custom-skills/`. Clone this repo in its workspace and run the link script. It creates or updates one symlink per skill in the given directory (default `~/workspace/custom-skills`) and removes broken ones:
@@ -37,17 +50,15 @@ git clone https://github.com/miluna/agent-skills.git ~/workspace/agent-skills
 
 Re-run it after `git pull` to pick up new or renamed skills.
 
-### Antigravity (global plugin)
+### Antigravity
 
-Antigravity discovers skills in `~/.gemini/config/plugins/<plugin>/skills/`. Clone or symlink this repo there:
+Install all skills globally for the Antigravity app:
 
 ```bash
-# Clone directly
-git clone https://github.com/miluna/agent-skills.git ~/.gemini/config/plugins/agent-skills
-
-# Or symlink an existing local clone
-ln -s ~/workspace/agent-skills ~/.gemini/config/plugins/agent-skills
+npx --yes skills@latest add miluna/agent-skills --agent antigravity --global --skill '*' --copy --yes
 ```
+
+The installer copies the skills into `~/.gemini/config/skills/`. For a project-only installation, run the command from the project root and omit `--global` to install into `.agents/skills/`. For Antigravity CLI, use `--agent antigravity-cli`.
 
 ## Skills
 
