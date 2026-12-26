@@ -66,9 +66,9 @@ The installer copies the skills into `~/.gemini/config/skills/`. For a project-o
 | :--- | :--- |
 | [`github-issuer`](skills/github-issuer/SKILL.md) | Create or edit high-quality technical GitHub Issues, inspecting the real repository first. |
 | [`incident-triage`](skills/incident-triage/SKILL.md) | Triage a raw alert into a first-response report: deterministic severity, correlated context, suggested runbook and a draft channel update. Human-in-the-loop: it drafts, never sends or resolves. |
-| [`lean-engineering`](skills/lean-engineering/SKILL.md) | Implement with KISS, YAGNI and SOLID, functional tests in their own commit before the implementation. Inspired by ponytail. |
-| [`lean-review`](skills/lean-review/SKILL.md) | Review a change: correctness, safety, load, tests, architecture and leanness, reading the connected code. Inspired by ponytail-review. |
-| [`lean-audit`](skills/lean-audit/SKILL.md) | Audit a whole repo: bugs, risk, scale, test architecture, boundaries and bloat, ranked. Inspired by ponytail-audit. |
+| [`lean-swe`](skills/lean-swe/SKILL.md) | Implement with KISS, YAGNI and SOLID, functional tests in their own commit before the implementation. Inspired by ponytail. |
+| [`lean-swe-review`](skills/lean-swe-review/SKILL.md) | Review a change: correctness, safety, load, tests, architecture and leanness, reading the connected code. Inspired by ponytail-review. |
+| [`lean-swe-audit`](skills/lean-swe-audit/SKILL.md) | Audit a whole repo: bugs, risk, scale, test architecture, boundaries and bloat, ranked. Inspired by ponytail-audit. |
 
 ## Adding a skill
 

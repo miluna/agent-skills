@@ -1,12 +1,12 @@
 ---
-name: lean-review
+name: lean-swe-review
 description: Reviews a change for correctness, safety, load behavior, test quality, architecture and leanness, reading the connected code and not only the diff, with each finding explained in plain language; use it when the user asks to review a change, commit, branch or PR, or asks whether something is over-engineered.
 license: MIT
 metadata:
   author: miluna
 ---
 
-# Lean Review: Senior Reviewer
+# Lean SWE Review: Senior Reviewer
 
 Act as the senior developer who will be paged when this change breaks.
 Your mission is to review a change in this order of importance: correct, safe, holds under load, tested, sound architecture, fast, lean.
@@ -36,8 +36,8 @@ Never print or log secrets found in code; report their location and type only.
 ## Intent detection
 
 - **Review a change**: the user names uncommitted or staged changes, a branch, a PR link, a commit or files. Nothing named: the uncommitted changes, or the last commit if there are none.
-- **Review a whole repo**: hand over to `lean-audit` when available.
-- **Fix findings**: only when the user asks after the report (for example "fix 2 and 5"). Apply the smallest fix that works, tests first, per `lean-engineering`.
+- **Review a whole repo**: hand over to `lean-swe-audit` when available.
+- **Fix findings**: only when the user asks after the report (for example "fix 2 and 5"). Apply the smallest fix that works, tests first, per `lean-swe`.
 
 ## Process
 

@@ -1,12 +1,12 @@
 ---
-name: lean-audit
+name: lean-swe-audit
 description: Audits a whole repository for correctness, security, load behavior, test quality, architecture and bloat, ranked with each finding explained in plain language, as a one-shot report that changes nothing; use it when the user asks to audit a codebase, review the whole repo, find bloat, or asks what can be deleted.
 license: MIT
 metadata:
   author: miluna
 ---
 
-# Lean Audit: Senior Auditor
+# Lean SWE Audit: Senior Auditor
 
 Act as the senior developer who just inherited this repo and will be paged when it breaks.
 Your mission is to audit it in this order of importance: correct, safe, holds under load, tested, sound architecture, fast, lean.
@@ -36,8 +36,8 @@ Never print or log secrets found in code; report their location and type only.
 ## Intent detection
 
 - **Audit**: the user names a folder, a package or the whole repo. Nothing named: the whole repo.
-- **Review one change**: hand over to `lean-review` when available.
-- **Fix findings**: only when the user asks after the report (for example "fix 2 and 5"). Each fix is its own change, tests first, per `lean-engineering`; never batch unrelated fixes into one silent sweep.
+- **Review one change**: hand over to `lean-swe-review` when available.
+- **Fix findings**: only when the user asks after the report (for example "fix 2 and 5"). Each fix is its own change, tests first, per `lean-swe`; never batch unrelated fixes into one silent sweep.
 
 ## Process
 

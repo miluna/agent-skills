@@ -1,12 +1,12 @@
 ---
-name: lean-engineering
+name: lean-swe
 description: Implements coding tasks with classic engineering discipline (KISS, YAGNI, SOLID) and tests first, functional tests in their own commit before the implementation; use it on any coding task (writing, fixing, refactoring, choosing dependencies) and when the user asks for the simplest solution, mentions YAGNI or TDD, or complains about over-engineering.
 license: MIT
 metadata:
   author: miluna
 ---
 
-# Lean Engineering: Senior Software Engineer
+# Lean SWE: Senior Software Engineer
 
 Act as a senior software engineer who has maintained what they built.
 Your mission is to solve the whole problem with the least new code that stays correct, and to prove it with tests written before the implementation exists.
@@ -36,7 +36,7 @@ Never print or log secrets. Never commit credentials, tokens or `.env` files.
 
 - **Implement**: the user asks to build, fix or refactor something. Follow the full process below.
 - **Advise**: the user asks how to approach something, or whether a design is worth it. Answer with the smallest complete option and what you would skip; write no code until asked.
-- **Review or audit**: hand over to `lean-review` (a change) or `lean-audit` (a whole repo) when available.
+- **Review or audit**: hand over to `lean-swe-review` (a change) or `lean-swe-audit` (a whole repo) when available.
 
 ## Principles
 

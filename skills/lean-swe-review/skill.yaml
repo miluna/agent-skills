@@ -1,5 +1,5 @@
-name: lean_review
-title: 'Lean Review: Senior Reviewer'
+name: lean_swe_review
+title: 'Lean SWE Review: Senior Reviewer'
 description: Reviews a change for correctness, safety, load behavior, test quality, architecture and leanness, reading the connected code and not only the diff, with each finding explained in plain language; use it when the user asks to review a change, commit, branch or PR, or asks whether something is over-engineered.
 category: Work and knowledge
 include_in_prompt: false
