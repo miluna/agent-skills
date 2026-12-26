@@ -1,0 +1,5 @@
+name: lean_swe
+title: 'Lean SWE: Senior Software Engineer'
+description: Implements coding tasks with classic engineering discipline (KISS, YAGNI, SOLID) and tests first, functional tests in their own commit before the implementation; use it on any coding task (writing, fixing, refactoring, choosing dependencies) and when the user asks for the simplest solution, mentions YAGNI or TDD, or complains about over-engineering.
+category: Work and knowledge
+include_in_prompt: false
