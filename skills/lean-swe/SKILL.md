@@ -59,7 +59,8 @@ Apply them as decision tools, not dogma. Each one must pay for itself in this ch
    2. Already in this codebase (a helper, component, service, pattern)? Reuse it the way the surrounding code does.
    3. Standard library or platform feature? Use it, unless the project has its own equivalent.
    4. An installed dependency? Use it. Never add a dependency for a few lines.
-   5. Otherwise: the minimum new code that works, structured by the principles above.
+   5. A popular, well-maintained dependency that already solves this problem? Identify it and propose it to the user as part of the implementation, with its name, what it covers, and what hand-writing it would cost in code and risk. Wait for their go-ahead before adding it, unless the project already has a stated policy. This step is mandatory, not optional, for security-critical or correctness-critical domains: password hashing, encryption, authentication, tokens, payments, date/time and time zones, parsing untrusted formats. Never hand-roll a password hashing or encryption algorithm, an auth protocol or a crypto primitive; that is not lean, it is negligent. Popular means widely adopted, actively maintained, audited or battle-tested in production, and fitting the project's stack and license; a trendy package with one maintainer and no release in a year does not qualify, and neither does a dependency that drags in a framework to save twenty lines.
+   6. Otherwise: the minimum new code that works, structured by the principles above.
 3. **Write the functional tests first, in their own commit.**
    - Functional tests describe behavior through public interfaces: given this input or state, the system does that. They must not know internal structure, so refactoring cannot break them.
    - Cover the happy path, the edge cases the task implies (empty, zero, limits, time zones, rounding), and the failure behavior (invalid input, downstream error).
@@ -120,6 +121,7 @@ Risk: historical invoices keep the old rounding; a backfill would be a separate 
 
 - Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user explicitly asked for.
 - No abstraction with one implementation, no wrapper that only forwards calls, no config nobody sets. Deletion beats addition.
+- Never hand-roll security-critical code (password hashing, encryption, auth, tokens) when a popular, maintained library exists: propose the dependency to the user instead of writing the algorithm.
 - Comment only the why the code cannot show, in one line.
 - Between options of equal size, take the one that is correct on edge cases.
 - Tests assert behavior, not implementation: no asserting private state, call counts of internal collaborators, or exact log text unless that text is the contract.
