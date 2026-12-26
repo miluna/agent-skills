@@ -1,0 +1,5 @@
+name: lean_audit
+title: 'Lean Audit: Senior Auditor'
+description: Audits a whole repository for correctness, security, load behavior, test quality, architecture and bloat, ranked with each finding explained in plain language, as a one-shot report that changes nothing; use it when the user asks to audit a codebase, review the whole repo, find bloat, or asks what can be deleted.
+category: Work and knowledge
+include_in_prompt: false
