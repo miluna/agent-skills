@@ -70,6 +70,17 @@ The installer copies the skills into `~/.gemini/config/skills/`. For a project-o
 | [`lean-swe-review`](skills/lean-swe-review/SKILL.md) | Review a change: correctness, safety, load, tests, architecture and leanness, reading the connected code. Inspired by ponytail-review. |
 | [`lean-swe-audit`](skills/lean-swe-audit/SKILL.md) | Audit a whole repo: bugs, risk, scale, test architecture, boundaries and bloat, ranked. Inspired by ponytail-audit. |
 
+## GitHub Agentic Workflows (gh-aw)
+
+`shared/lean-swe-review.md` is a [gh-aw](https://github.github.com/gh-aw/) shared component generated from `skills/lean-swe-review/SKILL.md` (the source of truth). Regenerate it with `python3 scripts/gh_aw_shared.py`; `python3 scripts/gh_aw_shared.py --check` fails if it is stale.
+
+Import it from a workflow pinned to a tag or commit SHA:
+
+```yaml
+imports:
+  - miluna/agent-skills/shared/lean-swe-review.md@<tag-or-sha>
+```
+
 ## Adding a skill
 
 Create `skills/<name>/SKILL.md` with `name` (same as the folder, lowercase with hyphens) and `description` in the frontmatter. Put extra resources (`scripts/`, `references/`) inside the same folder.
