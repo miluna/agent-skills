@@ -9,6 +9,7 @@ skills/
   <skill-name>/
     SKILL.md          # required (open format)
     skill.yaml        # required (Muse variant, derived from SKILL.md)
+    <skill-name>-gh-aw.md  # generated gh-aw component, derived from SKILL.md
     scripts/          # optional: executable helpers
     references/       # optional: extra docs loaded on demand
 ```
@@ -74,6 +75,24 @@ uv run --with-requirements requirements.txt scripts/muse_compatibility.py --chec
 
 The script preserves `category` and `include_in_prompt` from an existing `skill.yaml`; new skills get `Work and knowledge` / `false`, so edit those by hand when needed.
 
+## Regenerate derived files after creating or editing a skill
+
+`SKILL.md` is the source of truth; `skill.yaml` and `<skill-name>-gh-aw.md` are derived. Whenever you create or modify a skill, run both generators and include their output in the same commit or PR:
+
+```bash
+uv run --with-requirements requirements.txt scripts/muse_compatibility.py  # skill.yaml
+python3 scripts/gh_aw_shared.py                                            # <skill-name>-gh-aw.md
+```
+
+Then verify nothing is stale before finishing:
+
+```bash
+uv run --with-requirements requirements.txt scripts/muse_compatibility.py --check
+python3 scripts/gh_aw_shared.py --check
+```
+
+Never edit `skill.yaml` descriptions or `<skill-name>-gh-aw.md` by hand; change `SKILL.md` and regenerate. (`category` and `include_in_prompt` in `skill.yaml` are the only hand-edited fields, and the generator preserves them.)
+
 ## Body structure
 
 Follow the section order used by `github-issuer`:
@@ -108,3 +127,4 @@ Sections can be dropped when they do not apply, but keep the relative order.
 - [ ] Final output formats and rules are defined.
 - [ ] Added to the skills table in [README.md](README.md).
 - [ ] `npx skills add ./ --list` shows the skill.
+- [ ] Derived files regenerated (`scripts/muse_compatibility.py` and `scripts/gh_aw_shared.py`) and both `--check` modes pass.
