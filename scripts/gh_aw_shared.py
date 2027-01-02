@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""Generate gh-aw shared components from skills (source of truth: SKILL.md).
+"""Generate gh-aw components from skills (source of truth: SKILL.md).
+
+Each skill gets a colocated `<skill>-gh-aw.md` component next to its
+SKILL.md, importable from a GitHub Agentic Workflow in another repo:
+
+    imports:
+      - miluna/agent-skills/skills/lean-swe-review/lean-swe-review-gh-aw.md@<tag-or-sha>
 
 Usage:
-    python3 scripts/gh_aw_shared.py           # regenerate shared/*.md
-    python3 scripts/gh_aw_shared.py --check   # fail if shared/*.md is stale
+    python3 scripts/gh_aw_shared.py           # regenerate components
+    python3 scripts/gh_aw_shared.py --check   # fail if a component is stale
 """
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# skill name -> shared component path (relative to repo root)
-COMPONENTS = {
-    "lean-swe-review": "shared/lean-swe-review.md",
-}
+
+def skills() -> list[str]:
+    return sorted(p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md"))
+
+
+def component_path(skill: str) -> Path:
+    return ROOT / "skills" / skill / f"{skill}-gh-aw.md"
 
 
 def render(skill: str) -> str:
@@ -25,7 +34,7 @@ def render(skill: str) -> str:
         raise SystemExit(f"skills/{skill}/SKILL.md has an empty body")
     header = (
         "---\n"
-        f"description: Shared gh-aw component generated from skills/{skill}/SKILL.md. "
+        f"description: gh-aw component generated from skills/{skill}/SKILL.md. "
         "Do not edit by hand; run scripts/gh_aw_shared.py.\n"
         "---\n\n"
         f"<!-- Generated from skills/{skill}/SKILL.md by scripts/gh_aw_shared.py. -->\n\n"
@@ -36,18 +45,17 @@ def render(skill: str) -> str:
 def main() -> int:
     check = "--check" in sys.argv[1:]
     stale = []
-    for skill, rel in COMPONENTS.items():
-        target = ROOT / rel
+    for skill in skills():
+        target = component_path(skill)
         expected = render(skill)
         if check:
             if not target.exists() or target.read_text(encoding="utf-8") != expected:
-                stale.append(rel)
+                stale.append(str(target.relative_to(ROOT)))
         else:
-            target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(expected, encoding="utf-8")
-            print(f"wrote {rel}")
+            print(f"wrote {target.relative_to(ROOT)}")
     if stale:
-        print("stale shared components: " + ", ".join(stale), file=sys.stderr)
+        print("stale gh-aw components: " + ", ".join(stale), file=sys.stderr)
         print("run: python3 scripts/gh_aw_shared.py", file=sys.stderr)
         return 1
     return 0

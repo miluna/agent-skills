@@ -72,14 +72,14 @@ The installer copies the skills into `~/.gemini/config/skills/`. For a project-o
 
 ## GitHub Agentic Workflows (gh-aw)
 
-`shared/lean-swe-review.md` is a [gh-aw](https://github.github.com/gh-aw/) shared component generated from `skills/lean-swe-review/SKILL.md` (the source of truth). Regenerate it with `python3 scripts/gh_aw_shared.py`; `python3 scripts/gh_aw_shared.py --check` fails if it is stale.
-
-Import it from a workflow pinned to a tag or commit SHA:
+Each skill ships a colocated `<skill>-gh-aw.md` component generated from its `SKILL.md` (the source of truth), importable from a [gh-aw](https://github.github.com/gh-aw/) workflow in another repo, pinned to a tag or commit SHA:
 
 ```yaml
 imports:
-  - miluna/agent-skills/shared/lean-swe-review.md@<tag-or-sha>
+  - miluna/agent-skills/skills/lean-swe-review/lean-swe-review-gh-aw.md@<tag-or-sha>
 ```
+
+Regenerate the components with `python3 scripts/gh_aw_shared.py`; `python3 scripts/gh_aw_shared.py --check` fails if any is stale.
 
 ## Adding a skill
 

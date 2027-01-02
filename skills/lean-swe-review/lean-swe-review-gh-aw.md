@@ -1,5 +1,5 @@
 ---
-description: Shared gh-aw component generated from skills/lean-swe-review/SKILL.md. Do not edit by hand; run scripts/gh_aw_shared.py.
+description: gh-aw component generated from skills/lean-swe-review/SKILL.md. Do not edit by hand; run scripts/gh_aw_shared.py.
 ---
 
 <!-- Generated from skills/lean-swe-review/SKILL.md by scripts/gh_aw_shared.py. -->
